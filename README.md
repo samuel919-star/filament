@@ -1,6 +1,10 @@
 # 纯洁的纯洁哥 · 3D 织物互动实验室
 
-基于 Three.js 与自定义 GLSL 着色器构建的纯前端 3D 织物物理互动项目，无需构建步骤，可直接部署为静态站点（支持腾讯云 EdgeOne Pages、腾讯云静态网站托管 / CloudBase、GitHub Pages 等）。
+基于 Three.js 与自定义 GLSL 着色器构建的纯前端 3D 织物物理互动项目，无需构建步骤，可直接部署为静态站点。
+
+## 在线预览
+
+- **GitHub Pages**：`https://samuel919-star.github.io/filament/`
 
 ## 功能特点
 
@@ -9,9 +13,21 @@
 - **真实男手与实时触碰音效**：定制化写实男性手部建模与 Web Audio 实时织物触碰、轻抚与拉伸摩擦音效。
 - **背景音乐稳定加载**：支持自动重试加载与柔和 Web Audio 氛围音兜底。
 
-## 静态部署说明（腾讯云 EdgeOne Pages / CloudBase）
+## 自动推送到腾讯云 COS / CloudBase
 
-本项目为纯静态文件，根目录即为发布目录：
-- **构建命令（Build Command）**：留空（无需构建）
-- **输出目录（Output Directory）**：`.`（项目根目录）
-- **入口文件**：`index.html`
+仓库已内置 GitHub Actions 自动部署工作流 [`.github/workflows/deploy-tencent.yml`](.github/workflows/deploy-tencent.yml)。
+
+只需进入 GitHub 仓库的 **Settings → Secrets and variables → Actions → New repository secret** 添加对应密钥，之后每次推送到 `main`（或在 Actions 页面手动点击 **Run workflow**）即可自动部署：
+
+### 通用密钥（必填）
+- `TENCENT_SECRET_ID`：腾讯云 API 密钥 SecretId
+- `TENCENT_SECRET_KEY`：腾讯云 API 密钥 SecretKey
+
+### 方式一：推送到腾讯云 CloudBase 静态托管
+- `TCB_ENV_ID`：CloudBase 环境 ID（例如 `prod-xxxxxxxx`）
+
+### 方式二：推送到腾讯云 COS 静态网站托管
+- `COS_BUCKET`：COS 存储桶名称（含 APPID，例如 `my-bucket-1250000000`）
+- `COS_REGION`：COS 地域（例如 `ap-guangzhou`、`ap-shanghai`、`ap-beijing`）
+
+> 也可以直接在腾讯云 **EdgeOne Pages** 或 **CloudBase 控制台** 关联本 GitHub 仓库（`main` 分支，构建命令留空，输出目录 `.`），无需配置密钥。

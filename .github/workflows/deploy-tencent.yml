@@ -1,0 +1,56 @@
+name: Deploy to Tencent Cloud (COS / CloudBase)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy-cloudbase:
+    name: Deploy to Tencent CloudBase
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy to CloudBase Hosting
+        env:
+          TENCENT_SECRET_ID: ${{ secrets.TENCENT_SECRET_ID }}
+          TENCENT_SECRET_KEY: ${{ secrets.TENCENT_SECRET_KEY }}
+          TCB_ENV_ID: ${{ secrets.TCB_ENV_ID }}
+        run: |
+          if [ -z "$TENCENT_SECRET_ID" ] || [ -z "$TENCENT_SECRET_KEY" ] || [ -z "$TCB_ENV_ID" ]; then
+            echo "Skipping CloudBase deploy: configure TENCENT_SECRET_ID, TENCENT_SECRET_KEY, and TCB_ENV_ID in Repository Secrets."
+            exit 0
+          fi
+          mkdir -p dist
+          cp index.html favicon.ico apple-touch-icon.png support-qr.png dist/
+          cp -r audio dist/
+          npm install -g @cloudbase/cli
+          tcb login --apiKeyId "$TENCENT_SECRET_ID" --apiKey "$TENCENT_SECRET_KEY"
+          tcb hosting deploy dist -e "$TCB_ENV_ID"
+
+  deploy-cos:
+    name: Deploy to Tencent COS
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy to Tencent COS Static Website
+        env:
+          TENCENT_SECRET_ID: ${{ secrets.TENCENT_SECRET_ID }}
+          TENCENT_SECRET_KEY: ${{ secrets.TENCENT_SECRET_KEY }}
+          COS_BUCKET: ${{ secrets.COS_BUCKET }}
+          COS_REGION: ${{ secrets.COS_REGION }}
+        run: |
+          if [ -z "$TENCENT_SECRET_ID" ] || [ -z "$TENCENT_SECRET_KEY" ] || [ -z "$COS_BUCKET" ] || [ -z "$COS_REGION" ]; then
+            echo "Skipping COS deploy: configure TENCENT_SECRET_ID, TENCENT_SECRET_KEY, COS_BUCKET, and COS_REGION in Repository Secrets."
+            exit 0
+          fi
+          mkdir -p dist
+          cp index.html favicon.ico apple-touch-icon.png support-qr.png dist/
+          cp -r audio dist/
+          pip install -q coscmd
+          coscmd config -a "$TENCENT_SECRET_ID" -s "$TENCENT_SECRET_KEY" -b "$COS_BUCKET" -r "$COS_REGION"
+          coscmd upload -rsf dist/ /
