@@ -4144,6 +4144,120 @@ function createTextiles(renderer){
   }
   return texture(ctx);
  }
+ function aLineTex(){
+  const size=512,ctx=sheet(size);
+  ctx.fillStyle='#a8825e';ctx.fillRect(0,0,size,size);
+  const r=seed(311);
+  for(let i=0;i<9000;i++){
+   const x=r()*size,y=r()*size,v=r()<.5?'rgba(255,238,214,.055)':'rgba(66,44,24,.06)';
+   ctx.fillStyle=v;ctx.fillRect(x,y,2+r()*4,1+r()*2);
+  }
+  ctx.strokeStyle='rgba(78,54,32,.14)';ctx.lineWidth=1;
+  for(let i=-size;i<size*2;i+=5){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i+size,size);ctx.stroke();}
+  ctx.strokeStyle='rgba(72,48,28,.22)';ctx.setLineDash([4,3]);ctx.lineWidth=1.2;
+  for(const x of [size*.25,size*.75]){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,size);ctx.stroke();}
+  ctx.setLineDash([]);
+  return texture(ctx);
+ }
+ function balloonTex(){
+  const size=512,ctx=sheet(size);
+  const g=ctx.createLinearGradient(0,0,0,size);
+  g.addColorStop(0,'#f0e2d8');g.addColorStop(.5,'#f6ece4');g.addColorStop(1,'#e6d4c8');
+  ctx.fillStyle=g;ctx.fillRect(0,0,size,size);
+  for(let i=0;i<24;i++){
+   const x=(i+.5)*size/24;
+   const gr=ctx.createLinearGradient(x-12,0,x+12,0);
+   gr.addColorStop(0,'rgba(165,135,120,0)');gr.addColorStop(.5,'rgba(165,135,120,.14)');gr.addColorStop(1,'rgba(165,135,120,0)');
+   ctx.fillStyle=gr;ctx.fillRect(x-12,0,24,size);
+  }
+  return texture(ctx);
+ }
+ function cargoTex(){
+  const size=512,ctx=sheet(size);
+  ctx.fillStyle='#6b7054';ctx.fillRect(0,0,size,size);
+  ctx.strokeStyle='rgba(44,48,34,.16)';ctx.lineWidth=1;
+  for(let i=-size;i<size*2;i+=4){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i+size,size);ctx.stroke();}
+  for(const px of [68,314]){
+   ctx.fillStyle='rgba(86,91,68,.92)';ctx.fillRect(px,175,130,175);
+   ctx.strokeStyle='rgba(42,46,32,.48)';ctx.lineWidth=2.5;ctx.strokeRect(px,175,130,175);
+   ctx.fillStyle='rgba(102,108,82,.96)';ctx.fillRect(px-3,170,136,52);
+   ctx.strokeRect(px-3,170,136,52);
+   ctx.strokeStyle='rgba(218,214,186,.45)';ctx.lineWidth=1.2;ctx.setLineDash([5,4]);
+   ctx.strokeRect(px+5,182,120,160);ctx.strokeRect(px+4,176,122,40);ctx.setLineDash([]);
+   ctx.fillStyle='#c9c4b0';ctx.beginPath();ctx.arc(px+65,204,5,0,Math.PI*2);ctx.fill();
+  }
+  ctx.strokeStyle='rgba(42,46,32,.36)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(size/2,0);ctx.lineTo(size/2,size);ctx.stroke();
+  return texture(ctx);
+ }
+ function denimTex(){
+  const size=512,ctx=sheet(size);
+  const g=ctx.createLinearGradient(0,0,0,size);
+  g.addColorStop(0,'#4c6c94');g.addColorStop(.45,'#3d5a80');g.addColorStop(1,'#324c6e');
+  ctx.fillStyle=g;ctx.fillRect(0,0,size,size);
+  const r=seed(509);
+  ctx.strokeStyle='rgba(218,230,245,.13)';ctx.lineWidth=1;
+  for(let i=-size;i<size*2;i+=3){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i+size,size);ctx.stroke();}
+  for(let i=0;i<3200;i++){
+   ctx.fillStyle=r()<.5?'rgba(220,234,250,.08)':'rgba(24,38,58,.09)';
+   ctx.fillRect(r()*size,r()*size,4+r()*10,1.2);
+  }
+  ctx.strokeStyle='#d49b54';ctx.lineWidth=2;ctx.setLineDash([6,4]);
+  ctx.beginPath();ctx.moveTo(size*.5-3,0);ctx.lineTo(size*.5-3,size);ctx.moveTo(size*.5+3,0);ctx.lineTo(size*.5+3,size);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,size-18);ctx.lineTo(size,size-18);ctx.stroke();
+  for(const dir of [-1,1]){
+   ctx.beginPath();ctx.arc(size*.5+dir*165,75,86,dir<0?0:.5*Math.PI,dir<0?.5*Math.PI:Math.PI);ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  return texture(ctx);
+ }
+ function sportSkortTex(){
+  const size=512,ctx=sheet(size);
+  ctx.fillStyle='#f3f5f7';ctx.fillRect(0,0,size,size);
+  ctx.fillStyle='rgba(175,188,200,.14)';
+  for(let y=0;y<size;y+=6)for(let x=(y%12?0:3);x<size;x+=6)ctx.fillRect(x,y,2,2);
+  ctx.fillStyle='#1f3a52';ctx.fillRect(0,size-56,size,14);
+  ctx.fillStyle='#2f8f7b';ctx.fillRect(0,size-34,size,8);
+  return texture(ctx);
+ }
+ function cakeSkirtTex(){
+  const size=512,ctx=sheet(size);
+  const g=ctx.createLinearGradient(0,0,0,size);
+  g.addColorStop(0,'#f7e4e8');g.addColorStop(.5,'#f3d6de');g.addColorStop(1,'#edd0d9');
+  ctx.fillStyle=g;ctx.fillRect(0,0,size,size);
+  for(const ty of [170,340,492]){
+   const sh=ctx.createLinearGradient(0,ty-18,0,ty+14);
+   sh.addColorStop(0,'rgba(168,112,128,0)');sh.addColorStop(.55,'rgba(168,112,128,.24)');sh.addColorStop(1,'rgba(255,248,250,.35)');
+   ctx.fillStyle=sh;ctx.fillRect(0,ty-18,size,32);
+   ctx.strokeStyle='rgba(255,250,252,.78)';ctx.lineWidth=2;
+   for(let x=0;x<size;x+=16){
+    ctx.beginPath();ctx.arc(x+8,ty-4,6,0,Math.PI);ctx.stroke();
+   }
+  }
+  return texture(ctx);
+ }
+ function laceSkirtTex(){
+  const size=512,ctx=sheet(size);
+  ctx.fillStyle='#efe6dc';ctx.fillRect(0,0,size,size);
+  ctx.strokeStyle='rgba(196,174,154,.36)';ctx.lineWidth=1;
+  for(let i=0;i<size;i+=10){
+   ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,size);ctx.moveTo(0,i);ctx.lineTo(size,i);ctx.stroke();
+  }
+  for(let gy=0;gy<4;gy++)for(let gx=0;gx<4;gx++){
+   const cx=(gx+.5)*128,cy=(gy+.5)*128;
+   ctx.fillStyle='rgba(162,134,112,.14)';ctx.beginPath();ctx.arc(cx,cy,44,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle='rgba(255,252,248,.92)';ctx.lineWidth=3.2;
+   ctx.beginPath();ctx.arc(cx,cy,46,0,Math.PI*2);ctx.stroke();
+   ctx.lineWidth=2;
+   for(let p=0;p<8;p++){
+    const a=p*Math.PI/4;
+    ctx.beginPath();ctx.ellipse(cx+Math.cos(a)*22,cy+Math.sin(a)*22,16,8,a,0,Math.PI*2);ctx.stroke();
+   }
+   ctx.fillStyle='rgba(255,252,248,.95)';ctx.beginPath();ctx.arc(cx,cy,7,0,Math.PI*2);ctx.fill();
+  }
+  return texture(ctx);
+ }
+ const pleatedCut={pleat:1,flare:0,balloon:0,hemTuck:0,tiers:0,hemLift:0,pleatShade:1,repeat:[12,3.3]};
  return {
   brushedWool:brushedWool(),
   stockings:[
@@ -4152,10 +4266,17 @@ function createTextiles(renderer){
    {name:'白色蕾丝提花',ivory:1,map:lace(),repeat:[5,10]}
   ],
   skirts:[
-   {name:'墨黑双线百褶短裙',short:'墨黑双线'},
-   {name:'灰蓝格纹百褶短裙',short:'灰蓝格纹',map:tartan([[117,137,154],[54,74,96],[85,103,125],[205,206,190]])},
-   {name:'红黑格纹百褶短裙',short:'红黑格纹',map:tartan([[147,48,53],[71,42,50],[40,38,47],[193,141,116]])},
-   {name:'白色短裙',short:'白色短裙'}
+   {name:'墨黑双线百褶短裙',short:'百褶短裙',cut:pleatedCut},
+   {name:'灰蓝格纹百褶短裙',short:'灰蓝百褶',map:tartan([[117,137,154],[54,74,96],[85,103,125],[205,206,190]]),cut:pleatedCut},
+   {name:'红黑格纹百褶短裙',short:'红黑百褶',map:tartan([[147,48,53],[71,42,50],[40,38,47],[193,141,116]]),cut:pleatedCut},
+   {name:'纯白百褶短裙',short:'白色百褶',cut:pleatedCut},
+   {name:'A字短裙 · 驼色麂皮',short:'A字短裙',map:aLineTex(),cut:{pleat:.06,flare:.14,balloon:0,hemTuck:0,tiers:0,hemLift:.02,pleatShade:0,repeat:[4,1.6]}},
+   {name:'气球短裙（泡泡裙）',short:'泡泡短裙',map:balloonTex(),cut:{pleat:.22,flare:.06,balloon:.19,hemTuck:.12,tiers:0,hemLift:.02,pleatShade:.28,repeat:[4,1.4]}},
+   {name:'工装短裙 · 军绿卡其',short:'工装短裙',map:cargoTex(),cut:{pleat:.05,flare:.05,balloon:0,hemTuck:0,tiers:0,hemLift:.04,pleatShade:0,repeat:[2,1]}},
+   {name:'牛仔迷你裙 · 水洗蓝',short:'牛仔迷你裙',map:denimTex(),cut:{pleat:.04,flare:.03,balloon:0,hemTuck:0,tiers:0,hemLift:.11,pleatShade:0,repeat:[2,1]}},
+   {name:'运动风裤裙 · 活力白',short:'运动风裤裙',map:sportSkortTex(),cut:{pleat:.38,flare:.11,balloon:0,hemTuck:0,tiers:0,hemLift:.07,pleatShade:.42,repeat:[4,1]}},
+   {name:'蛋糕裙 · 甜美三层',short:'蛋糕裙',map:cakeSkirtTex(),cut:{pleat:.52,flare:.16,balloon:.04,hemTuck:0,tiers:3,hemLift:.01,pleatShade:.48,repeat:[3,1]}},
+   {name:'蕾丝钩织短裙 · 浪漫米白',short:'蕾丝钩织裙',map:laceSkirtTex(),cut:{pleat:.32,flare:.13,balloon:0,hemTuck:0,tiers:2,hemLift:.02,pleatShade:.32,repeat:[5,1.5]}}
   ]
  };
 }
@@ -4171,7 +4292,7 @@ renderer.outputColorSpace=THREE.SRGBColorSpace;
 const wardrobe=createTextiles(renderer);
 const fabric={color:0,skirt:0,denier:20,elastic:65};
 const inspectionLight={value:0};
-const skirtUniforms={inspectionLight,skirtStyle:{value:0},tartanTile:{value:wardrobe.skirts[1].map},woolTile:{value:wardrobe.brushedWool}};
+const skirtUniforms={inspectionLight,skirtStyle:{value:0},skirtUseMap:{value:0},skirtPleatShade:{value:1},skirtTileRepeat:{value:new THREE.Vector2(12,3.3)},tartanTile:{value:wardrobe.skirts[1].map},woolTile:{value:wardrobe.brushedWool}};
 const body=new THREE.Group();scene.add(body);
 const torsoHeight=3.92;
 // Encode the current hanging edge by azimuth for a soft contact shadow on both legs.
@@ -5447,12 +5568,15 @@ body.add(modalBriefs);
 
 const skirtFabric=`
 uniform float skirtStyle;
+uniform float skirtUseMap;
+uniform float skirtPleatShade;
+uniform vec2 skirtTileRepeat;
 uniform sampler2D tartanTile;
 uniform sampler2D woolTile;
 vec3 tailoredDye(vec2 uv,vec3 original){
+ if(skirtUseMap>.5)return texture2D(tartanTile,uv).rgb;
  if(skirtStyle<.5)return original;
- if(skirtStyle>2.5)return vec3(.854,.849,.831);
- return texture2D(tartanTile,uv).rgb;
+ return vec3(.854,.849,.831);
 }
 vec2 pileUV(vec2 cloth){
  return cloth*vec2(14.,2.6)+.058*vec2(sin(tau*(cloth.x*3.+cloth.y*.71)),cos(tau*(cloth.x*4.-cloth.y*.67)));
@@ -5485,11 +5609,11 @@ void main(){
  float w=fwidth(d)*.8;
  float ribbon=(smoothstep(.034-w,.034+w,d)-smoothstep(.058-w,.058+w,d))+(smoothstep(.078-w,.078+w,d)-smoothstep(.111-w,.111+w,d));
  float selvage=bell(d,.012,.004)+bell(d,.119,.0025);
- float groove=bell(p,.27,.128)+.24*bell(p,.43,.14);
+ float groove=(bell(p,.27,.128)+.24*bell(p,.43,.14))*skirtPleatShade;
  float ao=1.-.36*groove*(1.-smoothstep(.78,1.,vUv.y));
  vec3 base=mix(vec3(.163,.170,.189),vec3(.75,.735,.700),ribbon);
  // The sett is laid out in the cut panel, so both yarn directions bend with each pleat.
- base=tailoredDye(vUv*vec2(12.,3.3),base);
+ base=tailoredDye(vUv*skirtTileRepeat,base);
  float trim=skirtStyle<.5?ribbon:0.;
  vec3 C=flannel(base,vUv,N,(1.-.40*trim)*(1.-.24*groove),ao);
  if(skirtStyle<.5){
@@ -6114,16 +6238,54 @@ const drape=(()=>{
  for(let i=0;i<208;i++)step(1/90,null,0,0);
  calmPose=pos.slice();awake=0;dirty=true;
  const baseRest=rest.slice(),baseCalm=calmPose.slice(),baseRenderRest=renderRest.slice();
- function applyWarp(warpFn){
+ const simSmoothR=new Float32Array(count),renSmoothR=new Float32Array(attr.count);
+ {
+  const cz=dressHull.centerZ;
+  for(let j=0;j<=M;j++){
+   let sum=0;for(let i=0;i<N;i++){const k=node(i,j)*3;sum+=Math.hypot(baseRest[k],baseRest[k+2]-cz);}
+   const avg=sum/N;
+   for(let i=0;i<N;i++)simSmoothR[node(i,j)]=avg;
+  }
+  const cols=skirtColumns+1;
+  for(let j=0;j<=skirtRows;j++){
+   let sum=0;for(let i=0;i<skirtColumns;i++){const k=(j*cols+i)*3;sum+=Math.hypot(baseRenderRest[k],baseRenderRest[k+2]-cz);}
+   const avg=sum/skirtColumns;
+   for(let i=0;i<cols;i++)renSmoothR[j*cols+i]=avg;
+  }
+ }
+ function shapeSkirtPoint(x,y,z,v,rSmooth,cut,warpFn,out){
+  if(cut&&cut.pleat!==undefined){
+   const cz=dressHull.centerZ,dz=z-cz,r0=Math.hypot(x,dz);
+   if(r0>1e-5){
+    const fromWaist=1-v;
+    let r=rSmooth+(r0-rSmooth)*cut.pleat;
+    r+=cut.flare*Math.pow(fromWaist,1.35);
+    if(cut.balloon)r+=cut.balloon*Math.sin(Math.PI*Math.pow(fromWaist,.86));
+    if(cut.hemTuck)r-=cut.hemTuck*Math.pow(fromWaist,3.2);
+    if(cut.tiers>0){
+     const phase=(fromWaist*cut.tiers)%1;
+     r+=.045*Math.pow(phase,1.35)*smooth(.04,.22,fromWaist);
+    }
+    const minR=dressHull.sample(x,y,z)+.014;
+    const scale=Math.max(r,minR)/r0;
+    x*=scale;z=cz+dz*scale;
+    if(cut.hemLift)y+=cut.hemLift*fromWaist;
+   }
+  }
+  warpFn(x,y,z,out);
+ }
+ function applyWarp(warpFn,cut){
   const tmp=[0,0,0];
-  for(let i=0;i<baseRest.length;i+=3){
-   warpFn(baseRest[i],baseRest[i+1],baseRest[i+2],tmp);
+  for(let id=0;id<count;id++){
+   const i=id*3,v=Math.floor(id/N)/M,rS=simSmoothR[id];
+   shapeSkirtPoint(baseRest[i],baseRest[i+1],baseRest[i+2],v,rS,cut,warpFn,tmp);
    rest[i]=tmp[0];rest[i+1]=tmp[1];rest[i+2]=tmp[2];
-   warpFn(baseCalm[i],baseCalm[i+1],baseCalm[i+2],tmp);
+   shapeSkirtPoint(baseCalm[i],baseCalm[i+1],baseCalm[i+2],v,rS,cut,warpFn,tmp);
    calmPose[i]=tmp[0];calmPose[i+1]=tmp[1];calmPose[i+2]=tmp[2];
   }
-  for(let i=0;i<baseRenderRest.length;i+=3){
-   warpFn(baseRenderRest[i],baseRenderRest[i+1],baseRenderRest[i+2],tmp);
+  for(let id=0;id<attr.count;id++){
+   const i=id*3,v=uv.getY(id),rS=renSmoothR[id];
+   shapeSkirtPoint(baseRenderRest[i],baseRenderRest[i+1],baseRenderRest[i+2],v,rS,cut,warpFn,tmp);
    renderRest[i]=tmp[0];renderRest[i+1]=tmp[1];renderRest[i+2]=tmp[2];
   }
   for(let e=0;e<restLength.length;e++){
@@ -6749,7 +6911,7 @@ function setLegShape(index,silent=false){
   warpFloatArray(orig,attr.array,warpFn);
   attr.needsUpdate=true;mesh.geometry.computeVertexNormals();mesh.geometry.computeBoundingSphere();
  }
- drape.applyWarp(warpFn);
+ drape.applyWarp(warpFn,wardrobe.skirts[fabric.skirt].cut);
  legExtraView=Math.max(0,(s.legLen-1)*2.15);
  resize();
  document.querySelectorAll('[data-leg-shape]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.legShape===activeLegShape)));
@@ -6806,14 +6968,24 @@ function updateFabricLabel(){
  const swatch=document.querySelector(skirtSelected?'[data-skirt][aria-pressed=true] canvas':'[data-color][aria-pressed=true] canvas');
  if(swatch){const chip=materialsButton.querySelector('.chip');chip.getContext('2d').drawImage(swatch,70,0,120,140,0,0,chip.width,chip.height);}
 }
+let lastSkirtCutIndex=-1;
 function syncFabric(){
  const style=wardrobe.stockings[fabric.color];
  for(const leg of legs){
   const u=leg.uniforms;u.ivory.value=style.ivory;u.denier.value=fabric.denier;u.patterned.value=style.map?1:0;
   if(style.map){u.yarnTile.value=style.map;u.yarnRepeat.value.set(...style.repeat);}
  }
+ const sk=wardrobe.skirts[fabric.skirt];
  skirtUniforms.skirtStyle.value=fabric.skirt;
- if(wardrobe.skirts[fabric.skirt].map)skirtUniforms.tartanTile.value=wardrobe.skirts[fabric.skirt].map;
+ skirtUniforms.skirtUseMap.value=sk.map?1:0;
+ skirtUniforms.skirtPleatShade.value=sk.cut?.pleatShade??1;
+ const rep=sk.cut?.repeat||[12,3.3];
+ skirtUniforms.skirtTileRepeat.value.set(rep[0],rep[1]);
+ if(sk.map)skirtUniforms.tartanTile.value=sk.map;
+ if(lastSkirtCutIndex!==fabric.skirt){
+  lastSkirtCutIndex=fabric.skirt;
+  drape.applyWarp(makeBodyWarp(LEG_SHAPES[activeLegShape]),sk.cut);
+ }
  for(const key of ['color','skirt']){
   document.querySelectorAll('[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset[key]===fabric[key])));
  }
